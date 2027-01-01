@@ -1,117 +1,38 @@
-# 📊 Student Data Automation & Ranking System (Python)
+# Student data tool
 
-A Python-based automation tool designed to clean, sort, rank, and export student data collected from Google Forms (Excel/CSV).  
-Built using a **modular, production-style architecture** to handle real-world messy data reliably.
+A command line tool that cleans, sorts and ranks student records from an Excel or CSV file, then saves the result. This was my first Python project.
 
----
+## What it does
 
-## 🚀 Why this project?
+- Reads `.csv` and `.xlsx` files
+- Tidies column names, trims spaces and removes empty rows
+- Sorts by one or more columns, such as CGPA and then name
+- Ranks the top N students, and gives tied students the same rank
+- Saves the result to Excel, and to CSV if you want it
 
-Manual processing of student data (marks, CGPA, rankings) from Excel sheets is:
-- Error-prone  
-- Time-consuming  
-- Hard to standardize  
+## Try it
 
-This project automates the entire workflow — from raw form responses to ranked, export-ready results — using clean, reusable Python modules.
+```bash
+git clone https://github.com/vaishnavi-pandith/student_data_automation.git
+cd student_data_automation
+pip install -r requirements.txt
+python src/main.py
+```
 
----
+When it asks for a file, type `data/student_dataset_100.csv`. That is a made-up set of 100 students. The result goes into the `output` folder.
 
-## 🧩 Key Features
+## Files
 
-- 📥 Supports **CSV & Excel** input files  
-- 🧹 Data cleaning pipeline:
-  - Column normalization
-  - Empty row removal
-  - Safe numeric conversion  
-- 🔀 **Multi-column sorting** (e.g., CGPA → Name → USN)  
-- 🏆 **Top-N ranking** using dense ranking  
-- 🔍 Optional filtering by column values  
-- 📤 Export results to **Excel & CSV**  
-- 💻 Interactive **CLI-based workflow**
+- `src/main.py`: the menu and the overall flow
+- `src/loader.py`: reads the file
+- `src/cleaner.py`: cleans the columns and values
+- `src/sorter.py`: sorts
+- `src/ranker.py`: ranks and picks the top N
+- `src/exporter.py`: saves to Excel or CSV
 
----
+Built with Python, pandas and openpyxl.
 
-## 🏗️ Project Structure
+## Next
 
-## 🛠️ Tech Stack:
-
-- **Python** – Core programming language
-- **Pandas** – Data processing and manipulation
-- **OpenPyXL** – Excel file handling
-- **CSV handling** – Reading and writing CSV files
-- **Command Line Interface (CLI)** – User interaction
-- **Black** – Code formatting and consistency
-
-  ## 🧠 Concepts Used:
-
-- Modular programming
-- File handling (CSV & Excel)
-- Data cleaning and preprocessing
-- Sorting and ranking algorithms
-- Defensive programming (error handling)
-- Command-line interaction
-- Clean code practices
-
-  ## ▶️ How to Run
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/vaishnavi-pandith/student_data_automation.git
-   cd student_data_automation
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-3. Run the application:
-   ```bash
-   python src/main.py
-4. Follow the on-screen prompts to:
-   - Load student data
-   - Sort and rank records
-   - Export results to Excel or CSV
-
----
-
-## 📈 What I Learned:
-
-- How to design a Python project using a modular architecture
-- Handling real-world, messy Excel/CSV data safely
-- Writing reusable and maintainable code
-- Building interactive CLI-based tools
-- Applying sorting and ranking logic programmatically
-- Formatting and structuring code to production standards
-
----
-
-## 🔮 Future Improvements
-
-- Add a configuration file for default sorting and ranking rules
-- Implement logging instead of print statements
-- Add unit tests for each module
-- Support weighted scoring and multiple ranking criteria
-- Provide a graphical user interface (GUI) or web interface
-
----
-
-## 📌 Use Cases
-
-- Academic student ranking systems
-- Internal assessment automation
-- Processing Google Form responses
-- Any Excel-based evaluation or scoring workflow
-
----
-
-## 🤝 Author
-
-**Vaishnavi Pandith M G**  
-Computer Science (AIML) Student  
-Actively seeking internship opportunities in software and data-related roles.
-
----
-
-## 💬 Feedback & Suggestions
-
-I’m continuously learning and improving as a developer.  
-If you’re a recruiter, engineer, or student reviewing this project, I’d appreciate any constructive feedback or suggestions for improvement.
-
-
+- Tests for each file in `src`
+- A default that points to the sample data
